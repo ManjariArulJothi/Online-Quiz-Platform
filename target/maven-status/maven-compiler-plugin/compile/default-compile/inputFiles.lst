@@ -1,0 +1,15 @@
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/repository/QuestionRepository.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/model/User.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/config/SecurityConfig.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/model/Quiz.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/model/Question.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/config/DataSeeder.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/controller/QuizController.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/repository/UserRepository.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/service/UserService.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/repository/QuizAttemptRepository.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/service/QuizService.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/repository/QuizRepository.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/model/QuizAttempt.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/controller/AuthController.java
+/home/manjari/Desktop/Online Quiz Platform/src/main/java/com/manjari/quiz/QuizPlatformApplication.java

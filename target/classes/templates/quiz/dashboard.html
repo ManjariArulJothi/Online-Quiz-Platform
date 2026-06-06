@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Welcome, <span th:text="${username}">User</span>! 👋</h1>
+        <p>Choose a quiz and challenge yourself</p>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-num" th:text="${stats.totalAttempts}">0</div>
+            <div class="stat-label">Quizzes Taken</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" th:text="${stats.avgScore}">0</div>
+            <div class="stat-label">Avg Score</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num" th:text="${quizzes.size()}">0</div>
+            <div class="stat-label">Available Quizzes</div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Available Quizzes</h2>
+    <div class="quiz-grid">
+        <div th:each="quiz : ${quizzes}" class="quiz-card">
+            <div class="quiz-category" th:text="${quiz.category}">Category</div>
+            <h3 th:text="${quiz.title}">Quiz Title</h3>
+            <p th:text="${quiz.description}">Description</p>
+            <div class="quiz-meta">
+                <span>⏱ <span th:text="${quiz.timeLimitSeconds / 60}">5</span> min</span>
+                <span>❓ <span th:text="${quiz.totalQuestions}">10</span> questions</span>
+            </div>
+            <div class="quiz-actions">
+                <a th:href="@{'/quiz/' + ${quiz.id} + '/start'}" class="btn-primary">Start Quiz</a>
+                <a th:href="@{'/quiz/' + ${quiz.id} + '/leaderboard'}" class="btn-secondary">Leaderboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

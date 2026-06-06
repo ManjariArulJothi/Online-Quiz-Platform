@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Leaderboard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>🏆 Global Leaderboard</h1>
+        <p>Top performers across all quizzes</p>
+    </div>
+
+    <div class="leaderboard-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Quiz</th>
+                    <th>Score</th>
+                    <th>%</th>
+                    <th>Time</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="entry, iter : ${leaderboard}"
+                    th:classappend="${iter.index == 0 ? ' rank-gold' : iter.index == 1 ? ' rank-silver' : iter.index == 2 ? ' rank-bronze' : ''}">
+                    <td class="rank-cell">
+                        <span th:text="${iter.index == 0 ? '🥇' : iter.index == 1 ? '🥈' : iter.index == 2 ? '🥉' : iter.index + 1}">1</span>
+                    </td>
+                    <td th:text="${entry.user.username}">Username</td>
+                    <td th:text="${entry.quiz.title}">Quiz</td>
+                    <td><strong th:text="${entry.score} + '/' + ${entry.totalMarks}">8/10</strong></td>
+                    <td th:text="${entry.percentage} + '%'">80%</td>
+                    <td th:text="${entry.timeTakenSeconds} + 's'">90s</td>
+                    <td><span class="grade-pill" th:text="${entry.grade}">A</span></td>
+                </tr>
+            </tbody>
+        </table>
+        <div th:if="${#lists.isEmpty(leaderboard)}" class="empty-state">
+            No attempts yet. Be the first to complete a quiz!
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Result')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <div class="result-card">
+        <div class="result-icon" th:text="${attempt.percentage >= 60 ? '🎉' : '📚'}">🎉</div>
+        <h1 th:text="${attempt.percentage >= 60 ? 'Great Job!' : 'Keep Practicing!'}">Result</h1>
+        <div class="grade-badge" th:text="${attempt.grade}" th:classappend="${attempt.percentage >= 60 ? ' grade-good' : ' grade-poor'}">A</div>
+
+        <div class="result-stats">
+            <div class="r-stat">
+                <div class="r-num" th:text="${attempt.score} + '/' + ${attempt.totalMarks}">8/10</div>
+                <div class="r-label">Score</div>
+            </div>
+            <div class="r-stat">
+                <div class="r-num" th:text="${attempt.percentage} + '%'">80%</div>
+                <div class="r-label">Percentage</div>
+            </div>
+            <div class="r-stat">
+                <div class="r-num" th:text="${attempt.correctAnswers} + '/' + ${attempt.totalQuestions}">8/10</div>
+                <div class="r-label">Correct</div>
+            </div>
+            <div class="r-stat">
+                <div class="r-num" th:text="${attempt.timeTakenSeconds} + 's'">120s</div>
+                <div class="r-label">Time Taken</div>
+            </div>
+        </div>
+
+        <div class="result-actions">
+            <a th:href="@{'/quiz/' + ${quiz.id} + '/leaderboard'}" class="btn-primary">View Leaderboard 🏆</a>
+            <a th:href="@{/dashboard}" class="btn-secondary">Back to Dashboard</a>
+            <a th:href="@{/my-history}" class="btn-secondary">My History</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
